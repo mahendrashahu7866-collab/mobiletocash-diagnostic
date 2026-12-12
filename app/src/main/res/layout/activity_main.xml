@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F172A"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="MobileToCash • Diagnostic QC"
+            android:textColor="#10B981"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Metro City Mobile Nagpur • Hardware &amp; Stress Test"
+            android:textColor="#94A3B8"
+            android:textSize="12sp"
+            android:layout_marginBottom="14dp" />
+
+        <LinearLayout
+            android:id="@+id/crashAlertCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#7F1D1D"
+            android:padding="14dp"
+            android:layout_marginBottom="14dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="⚠️ WARNING: PHONE RESTARTED DURING STRESS TEST!"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Motherboard / CPU / PMIC / Battery failure risk detected. This flag will be sent in the QC report."
+                android:textColor="#FECACA"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp" />
+
+            <Button
+                android:id="@+id/btnClearCrashFlag"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Dismiss Alert"
+                android:textSize="11sp"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="#DC2626" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#1E293B"
+            android:padding="14dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Order / IMEI Details"
+                android:textColor="#F8FAFC"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <EditText
+                android:id="@+id/etOrderId"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Order ID (e.g. MCM-1001)"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#64748B"
+                android:backgroundTint="#10B981"
+                android:textSize="14sp"
+                android:inputType="textCapCharacters" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="6dp">
+
+                <EditText
+                    android:id="@+id/etImei"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:hint="15-Digit IMEI Number"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#64748B"
+                    android:backgroundTint="#10B981"
+                    android:textSize="14sp"
+                    android:inputType="number"
+                    android:maxLength="15" />
+
+                <Button
+                    android:id="@+id/btnDialImei"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="*#06#"
+                    android:textSize="12sp"
+                    android:backgroundTint="#334155" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#1E293B"
+            android:padding="14dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📱 Original Device Specs &amp; Battery"
+                android:textColor="#34D399"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp" />
+
+            <TextView
+                android:id="@+id/tvDeviceSpecs"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Loading hardware info..."
+                android:textColor="#E2E8F0"
+                android:textSize="12sp"
+                android:lineSpacingExtra="4dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#1E293B"
+            android:padding="14dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🔧 Hardware Diagnostics Checklist"
+                android:textColor="#34D399"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="10dp" />
+
+            <LinearLayout
+                android:id="@+id/testsListContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#1E293B"
+            android:padding="14dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🔥 Heavy Stress Test (Motherboard / CPU / RAM / Storage)"
+                android:textColor="#F59E0B"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvStressSummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Status: Not Tested Yet"
+                android:textColor="#CBD5E1"
+                android:textSize="12sp"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="10dp" />
+
+            <Button
+                android:id="@+id/btnOpenStressTest"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="⚡ Start Full CPU + RAM + Storage Stress Test"
+                android:textStyle="bold"
+                android:backgroundTint="#D97706"
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnSyncFirebase"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="☁️ Submit QC Report to Admin Dashboard"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:backgroundTint="#10B981"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="24dp" />
+
+    </LinearLayout>
+</ScrollView>

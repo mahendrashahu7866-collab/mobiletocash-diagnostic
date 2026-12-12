@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F172A"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🔥 Full Hardware Stress Test"
+            android:textColor="#F59E0B"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tests CPU All-Core Load, RAM Integrity, Storage Read/Write Speed, Heating &amp; Sudden Reboot Detection"
+            android:textColor="#94A3B8"
+            android:textSize="12sp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/btnStart30s"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="52dp"
+                android:text="Run 30s Test"
+                android:textStyle="bold"
+                android:backgroundTint="#D97706"
+                android:layout_marginEnd="8dp" />
+
+            <Button
+                android:id="@+id/btnStart60s"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="52dp"
+                android:text="Run 60s Heavy"
+                android:textStyle="bold"
+                android:backgroundTint="#DC2626" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#1E293B"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:id="@+id/tvStressStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ready to start stress test..."
+                android:textColor="#34D399"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <ProgressBar
+                android:id="@+id/progressStress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="12dp"
+                android:max="100"
+                android:progress="0"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:id="@+id/tvLiveMetrics"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="CPU Threads: -
+RAM Stress: -
+Storage Write Speed: -
+Storage Read Speed: -
+Peak Temp: -
+Battery Drop: -"
+                android:textColor="#E2E8F0"
+                android:textSize="13sp"
+                android:lineSpacingExtra="6dp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnStressDone"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="Save Result &amp; Go Back"
+            android:backgroundTint="#10B981"
+            android:textStyle="bold"
+            android:enabled="false" />
+
+    </LinearLayout>
+</ScrollView>

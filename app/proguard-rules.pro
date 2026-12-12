@@ -1,0 +1,1 @@
+# MobileToCash Diagnostic ProGuard rules
