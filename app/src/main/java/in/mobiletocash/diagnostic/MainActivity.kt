@@ -197,10 +197,7 @@ class MainActivity : AppCompatActivity() {
         val line3 = "RAM: " + totalRamGb + " GB | Storage: " + freeStorageGb + " GB Free / " + totalStorageGb + " GB Total"
         val line4 = "Battery: " + batPct + "% (" + healthStr + ") | Temp: " + tempC + " C | " + voltageMv + "mV | Charging: " + (if (isCharging) "YES" else "NO")
 
-        tvSpecs.text = line1 + "
-" + line2 + "
-" + line3 + "
-" + line4
+        tvSpecs.text = line1 + "\n" + line2 + "\n" + line3 + "\n" + line4
     }
 
     private fun buildTestsList() {
@@ -386,9 +383,7 @@ class MainActivity : AppCompatActivity() {
 
         AlertDialog.Builder(this)
             .setTitle("Connectivity Check")
-            .setMessage(wText + "
-" + bText + "
-" + sText)
+            .setMessage(wText + "\n" + bText + "\n" + sText)
             .setPositiveButton("Pass") { _, _ -> updateTestStatus("Wi-Fi / BT / SIM", "PASS") }
             .setNegativeButton("Fail") { _, _ -> updateTestStatus("Wi-Fi / BT / SIM", "FAIL") }
             .show()
@@ -444,10 +439,7 @@ class MainActivity : AppCompatActivity() {
 
         AlertDialog.Builder(this)
             .setTitle("Sensors & Biometric")
-            .setMessage(pText + "
-" + aText + "
-" + gText + "
-" + fText)
+            .setMessage(pText + "\n" + aText + "\n" + gText + "\n" + fText)
             .setPositiveButton("Pass") { _, _ -> updateTestStatus("Sensors & Biometric", "PASS") }
             .setNegativeButton("Fail") { _, _ -> updateTestStatus("Sensors & Biometric", "FAIL") }
             .show()

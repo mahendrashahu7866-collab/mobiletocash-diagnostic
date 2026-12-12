@@ -181,17 +181,7 @@ class StressTestActivity : AppCompatActivity() {
                 val rStr = String.format(Locale.US, "%.1f", readSpeedMbPs)
                 val tStr = String.format(Locale.US, "%.1f", peakTempC)
 
-                tvMetrics.text = "CPU Load: 100% across " + cpuCores + " Cores
-" +
-                    "RAM Tested: " + ramTestedMb + " MB Verified
-" +
-                    "Storage Write: " + wStr + " MB/s
-" +
-                    "Storage Read: " + rStr + " MB/s
-" +
-                    "Peak Temp: " + tStr + " C
-" +
-                    "Battery Drop: " + drop + "% (" + startBattery + "% -> " + endBattery + "%)"
+                tvMetrics.text = "CPU Load: 100% across " + cpuCores + " Cores\nRAM Tested: " + ramTestedMb + " MB Verified\nStorage Write: " + wStr + " MB/s\nStorage Read: " + rStr + " MB/s\nPeak Temp: " + tStr + " C\nBattery Drop: " + drop + "% (" + startBattery + "% -> " + endBattery + "%)"
 
                 if (elapsed < totalMs) {
                     mainHandler.postDelayed(this, 500)
