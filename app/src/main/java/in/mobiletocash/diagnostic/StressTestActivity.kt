@@ -16,6 +16,7 @@ import androidx.appcompat.app.AppCompatActivity
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
+import java.util.Locale
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.sin
 import kotlin.math.sqrt
@@ -93,7 +94,7 @@ class StressTestActivity : AppCompatActivity() {
         peakTempC = initialBat.second
         cpuCores = Runtime.getRuntime().availableProcessors().coerceAtLeast(2)
 
-        tvStatus.text = "🔥 Running Full CPU ($cpuCores Threads) + RAM + Storage Test..."
+        tvStatus.text = "Running Full CPU (" + cpuCores + " Threads) + RAM + Storage Test..."
 
         for (i in 0 until cpuCores) {
             val t = Thread {
@@ -137,7 +138,7 @@ class StressTestActivity : AppCompatActivity() {
                     }
                     fos.fd.sync()
                 }
-                val wSec = (System.nanoTime() - wStart) / 1_000_000_000.0
+                val wSec = (System.nanoTime() - wStart) / 1000000000.0
                 if (wSec > 0) writeSpeedMbPs = totalChunks / wSec
 
                 val rStart = System.nanoTime()
@@ -145,7 +146,7 @@ class StressTestActivity : AppCompatActivity() {
                 FileInputStream(testFile).use { fis ->
                     while (fis.read(readBuf) != -1 && running.get()) {}
                 }
-                val rSec = (System.nanoTime() - rStart) / 1_000_000_000.0
+                val rSec = (System.nanoTime() - rStart) / 1000000000.0
                 if (rSec > 0) readSpeedMbPs = totalChunks / rSec
             } catch (_: Exception) {
             } finally {
@@ -153,7 +154,11 @@ class StressTestActivity : AppCompatActivity() {
             }
 
             while (running.get()) {
-                try { Thread.sleep(250) } catch (_: InterruptedException) { break }
+                try {
+                    Thread.sleep(250)
+                } catch (_: InterruptedException) {
+                    break
+                }
             }
             ramBlocks.clear()
         }.start()
@@ -172,19 +177,21 @@ class StressTestActivity : AppCompatActivity() {
                 if (curBat.second > peakTempC) peakTempC = curBat.second
                 val drop = (startBattery - endBattery).coerceAtLeast(0)
 
-                tvMetrics.text = buildString {
-                    append("CPU Load: 100% across $cpuCores Cores
-")
-                    append("RAM Tested: ${ramTestedMb} MB Verified
-")
-                    append("Storage Write: ${String.format("%.1f", writeSpeedMbPs)} MB/s
-")
-                    append("Storage Read: ${String.format("%.1f", readSpeedMbPs)} MB/s
-")
-                    append("Peak Temp: ${String.format("%.1f", peakTempC)} °C
-")
-                    append("Battery Drop: $drop% ($startBattery% -> $endBattery%)")
-                }
+                val wStr = String.format(Locale.US, "%.1f", writeSpeedMbPs)
+                val rStr = String.format(Locale.US, "%.1f", readSpeedMbPs)
+                val tStr = String.format(Locale.US, "%.1f", peakTempC)
+
+                tvMetrics.text = "CPU Load: 100% across " + cpuCores + " Cores
+" +
+                    "RAM Tested: " + ramTestedMb + " MB Verified
+" +
+                    "Storage Write: " + wStr + " MB/s
+" +
+                    "Storage Read: " + rStr + " MB/s
+" +
+                    "Peak Temp: " + tStr + " C
+" +
+                    "Battery Drop: " + drop + "% (" + startBattery + "% -> " + endBattery + "%)"
 
                 if (elapsed < totalMs) {
                     mainHandler.postDelayed(this, 500)
@@ -195,9 +202,9 @@ class StressTestActivity : AppCompatActivity() {
                     val batWarn = drop >= 8
                     testPassed = !tempWarn && !batWarn && writeSpeedMbPs > 15.0
                     tvStatus.text = if (testPassed) {
-                        "✅ Stress Test PASSED (No Restart / Stable)"
+                        "PASS: Stress Test Stable (No Restart)"
                     } else {
-                        "⚠️ Warning: High Heat / Battery Drop / Slow Storage!"
+                        "WARNING: High Heat / Battery Drop / Slow Storage"
                     }
                     btn30.isEnabled = true
                     btn60.isEnabled = true
@@ -210,7 +217,10 @@ class StressTestActivity : AppCompatActivity() {
 
     private fun buildSummaryString(): String {
         val drop = (startBattery - endBattery).coerceAtLeast(0)
-        return "CPU:${cpuCores}C | RAM:${ramTestedMb}MB | W:${String.format("%.0f", writeSpeedMbPs)}MB/s R:${String.format("%.0f", readSpeedMbPs)}MB/s | Temp:${String.format("%.1f", peakTempC)}C | BatDrop:${drop}%"
+        val wStr = String.format(Locale.US, "%.0f", writeSpeedMbPs)
+        val rStr = String.format(Locale.US, "%.0f", readSpeedMbPs)
+        val tStr = String.format(Locale.US, "%.1f", peakTempC)
+        return "CPU:" + cpuCores + "C | RAM:" + ramTestedMb + "MB | W:" + wStr + "MB/s R:" + rStr + "MB/s | Temp:" + tStr + "C | BatDrop:" + drop + "%"
     }
 
     override fun onDestroy() {

@@ -40,7 +40,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="⚠️ WARNING: PHONE RESTARTED DURING STRESS TEST!"
+                android:text="WARNING: PHONE RESTARTED DURING STRESS TEST!"
                 android:textColor="#FFFFFF"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -131,7 +131,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="📱 Original Device Specs &amp; Battery"
+                android:text="Original Device Specs &amp; Battery"
                 android:textColor="#34D399"
                 android:textSize="14sp"
                 android:textStyle="bold"
@@ -158,7 +158,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="🔧 Hardware Diagnostics Checklist"
+                android:text="Hardware Diagnostics Checklist"
                 android:textColor="#34D399"
                 android:textSize="15sp"
                 android:textStyle="bold"
@@ -182,7 +182,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="🔥 Heavy Stress Test (Motherboard / CPU / RAM / Storage)"
+                android:text="Heavy Stress Test (Motherboard / CPU / RAM / Storage)"
                 android:textColor="#F59E0B"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -201,7 +201,7 @@
                 android:id="@+id/btnOpenStressTest"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="⚡ Start Full CPU + RAM + Storage Stress Test"
+                android:text="Start Full CPU + RAM + Storage Stress Test"
                 android:textStyle="bold"
                 android:backgroundTint="#D97706"
                 android:textColor="#FFFFFF" />
@@ -211,7 +211,7 @@
             android:id="@+id/btnSyncFirebase"
             android:layout_width="match_parent"
             android:layout_height="56dp"
-            android:text="☁️ Submit QC Report to Admin Dashboard"
+            android:text="Submit QC Report to Admin Dashboard"
             android:textSize="15sp"
             android:textStyle="bold"
             android:backgroundTint="#10B981"

@@ -45,6 +45,7 @@ import org.json.JSONObject
 import java.io.OutputStreamWriter
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
 
@@ -91,7 +92,8 @@ class MainActivity : AppCompatActivity() {
         if (res.resultCode == Activity.RESULT_OK && res.data != null) {
             val passed = res.data!!.getBooleanExtra("stress_passed", false)
             stressDetails = res.data!!.getStringExtra("stress_summary") ?: "Completed"
-            tvStressSummary.text = (if (passed) "✅ PASS: " else "⚠️ CHECK: ") + stressDetails
+            val prefix = if (passed) "PASS: " else "CHECK: "
+            tvStressSummary.text = prefix + stressDetails
             updateTestStatus("Heavy Stress Test", if (passed) "PASS" else "FAIL")
         }
     }
@@ -158,7 +160,7 @@ class MainActivity : AppCompatActivity() {
             restartedDuringStress = true
             crashAlertCard.visibility = View.VISIBLE
             stressDetails = "RESTARTED / CRASHED DURING STRESS TEST"
-            tvStressSummary.text = "❌ FAILED: Phone restarted during stress test!"
+            tvStressSummary.text = "FAILED: Phone restarted during stress test!"
             testResults["Heavy Stress Test"] = "FAIL"
         }
     }
@@ -167,11 +169,11 @@ class MainActivity : AppCompatActivity() {
         val am = getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
         val mi = ActivityManager.MemoryInfo()
         am.getMemoryInfo(mi)
-        val totalRamGb = String.format("%.1f", mi.totalMem / (1024.0 * 1024.0 * 1024.0))
+        val totalRamGb = String.format(Locale.US, "%.1f", mi.totalMem / (1024.0 * 1024.0 * 1024.0))
 
         val stat = StatFs(Environment.getDataDirectory().path)
-        val totalStorageGb = String.format("%.1f", (stat.blockCountLong * stat.blockSizeLong) / (1024.0 * 1024.0 * 1024.0))
-        val freeStorageGb = String.format("%.1f", (stat.availableBlocksLong * stat.blockSizeLong) / (1024.0 * 1024.0 * 1024.0))
+        val totalStorageGb = String.format(Locale.US, "%.1f", (stat.blockCountLong * stat.blockSizeLong) / (1024.0 * 1024.0 * 1024.0))
+        val freeStorageGb = String.format(Locale.US, "%.1f", (stat.availableBlocksLong * stat.blockSizeLong) / (1024.0 * 1024.0 * 1024.0))
 
         val batIntent = registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
         val level = batIntent?.getIntExtra(BatteryManager.EXTRA_LEVEL, -1) ?: -1
@@ -188,16 +190,17 @@ class MainActivity : AppCompatActivity() {
         }
         val statusInt = batIntent?.getIntExtra(BatteryManager.EXTRA_STATUS, -1)
         val isCharging = statusInt == BatteryManager.BATTERY_STATUS_CHARGING || statusInt == BatteryManager.BATTERY_STATUS_FULL
+        val cores = Runtime.getRuntime().availableProcessors()
 
-        tvSpecs.text = buildString {
-            append("Model: ${Build.MANUFACTURER.uppercase()} ${Build.MODEL}
-")
-            append("Android: ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT}) | CPU: ${Runtime.getRuntime().availableProcessors()} Cores
-")
-            append("RAM: $totalRamGb GB | Storage: $freeStorageGb GB Free / $totalStorageGb GB Total
-")
-            append("Battery: $batPct% ($healthStr) | Temp: $tempC °C | ${voltageMv}mV | Charging: ${if (isCharging) "YES ⚡" else "NO"}")
-        }
+        val line1 = "Model: " + Build.MANUFACTURER.uppercase(Locale.US) + " " + Build.MODEL
+        val line2 = "Android: " + Build.VERSION.RELEASE + " (SDK " + Build.VERSION.SDK_INT + ") | CPU: " + cores + " Cores"
+        val line3 = "RAM: " + totalRamGb + " GB | Storage: " + freeStorageGb + " GB Free / " + totalStorageGb + " GB Total"
+        val line4 = "Battery: " + batPct + "% (" + healthStr + ") | Temp: " + tempC + " C | " + voltageMv + "mV | Charging: " + (if (isCharging) "YES" else "NO")
+
+        tvSpecs.text = line1 + "
+" + line2 + "
+" + line3 + "
+" + line4
     }
 
     private fun buildTestsList() {
@@ -325,7 +328,7 @@ class MainActivity : AppCompatActivity() {
             runOnUiThread {
                 val pass = maxAmp > 1200
                 updateTestStatus("Microphone", if (pass) "PASS" else "FAIL")
-                Toast.makeText(this, if (pass) "Mic OK (Peak: $maxAmp)" else "Mic Low/Failed (Peak: $maxAmp)", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Mic Peak: " + maxAmp, Toast.LENGTH_SHORT).show()
             }
         }.start()
     }
@@ -377,12 +380,15 @@ class MainActivity : AppCompatActivity() {
         val telMgr = getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
         val simOk = telMgr.simState == TelephonyManager.SIM_STATE_READY
 
-        val msg = "Wi-Fi Enabled: ${if (wifiOk) "YES" else "OFF"}
-Bluetooth Chip: ${if (btOk) "OK" else "FAIL"}
-SIM Card Ready: ${if (simOk) "YES" else "NO SIM"}"
+        val wText = "Wi-Fi Enabled: " + (if (wifiOk) "YES" else "OFF")
+        val bText = "Bluetooth Chip: " + (if (btOk) "OK" else "FAIL")
+        val sText = "SIM Card Ready: " + (if (simOk) "YES" else "NO SIM")
+
         AlertDialog.Builder(this)
             .setTitle("Connectivity Check")
-            .setMessage(msg)
+            .setMessage(wText + "
+" + bText + "
+" + sText)
             .setPositiveButton("Pass") { _, _ -> updateTestStatus("Wi-Fi / BT / SIM", "PASS") }
             .setNegativeButton("Fail") { _, _ -> updateTestStatus("Wi-Fi / BT / SIM", "FAIL") }
             .show()
@@ -407,10 +413,10 @@ SIM Card Ready: ${if (simOk) "YES" else "NO SIM"}"
         if (waitingForButtons) {
             if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {
                 volUpPressed = true
-                Toast.makeText(this, "Volume UP Detected ✓", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Volume UP Detected", Toast.LENGTH_SHORT).show()
             } else if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
                 volDownPressed = true
-                Toast.makeText(this, "Volume DOWN Detected ✓", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Volume DOWN Detected", Toast.LENGTH_SHORT).show()
             }
             if (volUpPressed && volDownPressed) {
                 waitingForButtons = false
@@ -431,13 +437,17 @@ SIM Card Ready: ${if (simOk) "YES" else "NO SIM"}"
         val bioStatus = BiometricManager.from(this).canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_WEAK)
         val hasBio = bioStatus != BiometricManager.BIOMETRIC_ERROR_NO_HARDWARE
 
-        val msg = "Proximity: ${if (hasProx) "OK" else "Missing"}
-Accelerometer: ${if (hasAccel) "OK" else "Missing"}
-Gyroscope: ${if (hasGyro) "OK" else "Missing"}
-Fingerprint/Biometric Hardware: ${if (hasBio) "OK" else "Missing"}"
+        val pText = "Proximity: " + (if (hasProx) "OK" else "Missing")
+        val aText = "Accelerometer: " + (if (hasAccel) "OK" else "Missing")
+        val gText = "Gyroscope: " + (if (hasGyro) "OK" else "Missing")
+        val fText = "Fingerprint/Biometric Hardware: " + (if (hasBio) "OK" else "Missing")
+
         AlertDialog.Builder(this)
             .setTitle("Sensors & Biometric")
-            .setMessage(msg)
+            .setMessage(pText + "
+" + aText + "
+" + gText + "
+" + fText)
             .setPositiveButton("Pass") { _, _ -> updateTestStatus("Sensors & Biometric", "PASS") }
             .setNegativeButton("Fail") { _, _ -> updateTestStatus("Sensors & Biometric", "FAIL") }
             .show()
@@ -446,7 +456,7 @@ Fingerprint/Biometric Hardware: ${if (hasBio) "OK" else "Missing"}"
     private fun pushReportToFirebase() {
         val orderId = etOrderId.text.toString().trim().ifEmpty { "QC-" + System.currentTimeMillis() }
         val imei = etImei.text.toString().trim().ifEmpty { "Not Entered" }
-        val summary = testResults.entries.joinToString(" | ") { "${it.key}: ${it.value}" }
+        val summary = testResults.entries.joinToString(" | ") { it.key + ": " + it.value }
         val passedCount = testResults.values.count { it == "PASS" }
         val failedCount = testResults.values.count { it == "FAIL" }
 
@@ -457,7 +467,7 @@ Fingerprint/Biometric Hardware: ${if (hasBio) "OK" else "Missing"}"
                 val fields = JSONObject().apply {
                     put("orderId", JSONObject().put("stringValue", orderId))
                     put("imei", JSONObject().put("stringValue", imei))
-                    put("deviceModel", JSONObject().put("stringValue", "${Build.MANUFACTURER} ${Build.MODEL}"))
+                    put("deviceModel", JSONObject().put("stringValue", Build.MANUFACTURER + " " + Build.MODEL))
                     put("androidVersion", JSONObject().put("stringValue", Build.VERSION.RELEASE))
                     put("specs", JSONObject().put("stringValue", tvSpecs.text.toString()))
                     put("qcSummary", JSONObject().put("stringValue", summary))
@@ -469,7 +479,7 @@ Fingerprint/Biometric Hardware: ${if (hasBio) "OK" else "Missing"}"
                 }
                 val body = JSONObject().put("fields", fields).toString()
 
-                val url = URL("$FIRESTORE_URL?documentId=$orderId")
+                val url = URL(FIRESTORE_URL + "?documentId=" + orderId)
                 val conn = (url.openConnection() as HttpURLConnection).apply {
                     requestMethod = "POST"
                     setRequestProperty("Content-Type", "application/json")
@@ -483,14 +493,14 @@ Fingerprint/Biometric Hardware: ${if (hasBio) "OK" else "Missing"}"
 
                 runOnUiThread {
                     if (code in 200..299) {
-                        Toast.makeText(this, "✅ QC Report ($orderId) Synced to Firebase!", Toast.LENGTH_LONG).show()
+                        Toast.makeText(this, "QC Report (" + orderId + ") Synced to Firebase!", Toast.LENGTH_LONG).show()
                     } else {
-                        Toast.makeText(this, "Sync Error (HTTP $code). Check Firestore Rules.", Toast.LENGTH_LONG).show()
+                        Toast.makeText(this, "Sync Error (HTTP " + code + "). Check Firestore Rules.", Toast.LENGTH_LONG).show()
                     }
                 }
             } catch (e: Exception) {
                 runOnUiThread {
-                    Toast.makeText(this, "Network Error: ${e.message}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, "Network Error: " + e.message, Toast.LENGTH_LONG).show()
                 }
             }
         }.start()
